@@ -6,6 +6,10 @@ structural pruning with a lifecycle state machine, causal importance, Platonic p
 neurogenesis, neural grafts into SONAPSE-topology connectomes, continual learning and a
 gridworld agent. CPU-first, using **genuine artifacts from the local NEXUS central banks**.
 
+## What the pilot found
+
+This five-seed exploratory pilot used synthetic 16-dimensional, four-class tasks. Ridge alignment scored 92.2%, versus 90.5% for Procrustes and 26.3% with a random map. Conventional distillation helped the label-scarce student; the best single teacher beat the weighted mixture. Reusing another specialist's encoder missed the non-inferiority target by a wide margin, and a same-width dense model trained from scratch matched or beat the pruned variants. These results do not establish factual transfer, language or multimodal capability, and they have not had a preregistered confirmatory rerun. See the [scientific report](reports/SCIENTIFIC_REPORT.md) for the comparisons and controls.
+
 ## What is real here
 
 | Input | Source | How it is used |
@@ -19,41 +23,22 @@ gridworld agent. CPU-first, using **genuine artifacts from the local NEXUS centr
 The central banks are read **read-only**. Nothing is written to `nexus.db` or Hugging Face;
 `evidence_export/` holds receipts ready for the existing authorised sync workflow.
 
-## Install / run (Windows, PowerShell)
+## Read the results or run the lab
+
+**Just browsing?** Start with the [scientific report](reports/SCIENTIFIC_REPORT.md) and [results tables](reports/RESULTS_TABLES.md). You do not need a local evidence bank to read those files.
+
+**Reproducing the pilot?** This is a maintainer-workspace workflow, not a clone-and-run benchmark. You need a local checkout of `nexus_research` plus an existing NEXUS workspace with `data/nexus.db` and the checkpoint files referenced by it. Set `NEXUS_ROOT` to the workspace root. Paths below are placeholders; from this repository in PowerShell:
 
 ```powershell
-pip install -e C:\Users\kai99\Desktop\kjk\nexus_research
-```
-```powershell
-pip install -e .
-```
-```powershell
+$env:NEXUS_ROOT = "C:\path\to\nexus-workspace"
+python -m pip install -e "C:\path\to\nexus_research"
+python -m pip install -e .
 python -m sonapse_platonic.cli validate
-```
-```powershell
 python -m sonapse_platonic.cli test
-```
-```powershell
-python -m sonapse_platonic.cli run alignment pilot
-```
-```powershell
-python -m sonapse_platonic.cli run distil pilot
-```
-```powershell
-python -m sonapse_platonic.cli run structure pilot
-```
-```powershell
-python -m sonapse_platonic.cli report
-```
-```powershell
-python -m sonapse_platonic.cli observatory
-```
-```powershell
-python -m sonapse_platonic.cli chat
+python -m sonapse_platonic.cli run alignment smoke
 ```
 
-Set `NEXUS_ROOT` if the central workspace is not at `C:\Users\kai99\Desktop\kjk`.
-Tiers: `smoke` (2 seeds) and `pilot` (5 seeds: 11, 29, 101, 202, 303).
+After validation, use `run alignment pilot`, `run distil pilot` or `run structure pilot` with the same CLI for the five-seed suites. The `report`, `observatory` and `chat` commands expose the reporting, visualization and routing demos. **The chat demo routes among specialists; it is not a generative chatbot.**
 
 ## Layout
 
