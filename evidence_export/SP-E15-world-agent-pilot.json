@@ -1,0 +1,114 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E15-world-agent-pilot",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "pilot",
+ "hypothesis": "Policy distillation from a planner yields a gridworld agent that generalises to unseen layouts; replay/regrowth recovers from pathway damage.",
+ "architecture_identity": "MLP64 / ConnectomeNet(seed42 topology) policies",
+ "dataset_identity": "procedural gridworld (seeds disjoint train/test)",
+ "dataset_revision": null,
+ "training_config": {
+  "demos": 300,
+  "dagger_iters": 3
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T11:00:06.243575+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "pilot",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "bc_mlp_iid_layouts": 0.834,
+  "bc_mlp_dense_walls": 0.7,
+  "bc_mlp_sensor_noise": 0.9400000000000001,
+  "bc_mlp_larger_world": 0.8059999999999998,
+  "bc_connectome_iid_layouts": 0.8240000000000001,
+  "bc_connectome_dense_walls": 0.6799999999999999,
+  "bc_connectome_sensor_noise": 0.9279999999999999,
+  "bc_connectome_larger_world": 0.776,
+  "dagger_mlp_iid_layouts": 0.834,
+  "dagger_mlp_dense_walls": 0.7040000000000001,
+  "dagger_mlp_sensor_noise": 0.95,
+  "dagger_mlp_larger_world": 0.754
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [
+  "66efd93e8320adf7132a6c58d4d359ba87afd1ea1b5f37c1beb235529a1cdef0"
+ ],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "dagger_mlp_vs_bc_mlp": {
+   "diff": -2.2204460492503132e-17,
+   "diff_lo": -0.052000000000000046,
+   "diff_hi": 0.05199999999999998,
+   "p": 0.9999999999999994,
+   "dz": -3.156004588861011e-16,
+   "n": 5,
+   "p_holm": 1.0
+  },
+  "bc_connectome_vs_bc_mlp": {
+   "diff": -0.009999999999999986,
+   "diff_lo": -0.03599999999999999,
+   "diff_hi": 0.018000000000000016,
+   "p": 0.5537667547526965,
+   "dz": -0.2886751345948124,
+   "n": 5,
+   "p_holm": 1.0
+  },
+  "damaged+replay_finetune_vs_damaged": {
+   "diff": 0.07000000000000002,
+   "diff_lo": 0.014000000000000012,
+   "diff_hi": 0.13000000000000003,
+   "p": 0.10463541896843846,
+   "dz": 0.9354143466934856,
+   "n": 5,
+   "p_holm": 0.41854167587375385
+  },
+  "damaged+regrow+replay_vs_damaged+replay_finetune": {
+   "diff": -0.0020000000000000018,
+   "diff_lo": -0.006000000000000005,
+   "diff_hi": 0.0,
+   "p": 0.37390096630005887,
+   "dz": -0.4472135954999579,
+   "n": 5,
+   "p_holm": 1.0
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "Original Poseidon/GenesisEngine environments not reused (no compatible automated entrypoint located); small procedural gridworld instead"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29,
+  101,
+  202,
+  303
+ ],
+ "reproduction_command": "python experiments/e10_e15_structure.py pilot e15",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "7bb105abe4164c32275ab6e81b479058d92e823ac932a62382157d8a384831c8"
+}

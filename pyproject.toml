@@ -1,0 +1,16 @@
+[project]
+name = "sonapse-platonic"
+version = "0.1.0"
+description = "SONAPSE-PLATONIC / SUPERMIX-PLATONIC: representation alignment, distillation, reversible pruning and grafting over the NEXUS central research banks"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "torch", "nexus-research>=0.1.0"]
+
+[project.scripts]
+sonapse-platonic = "sonapse_platonic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,150 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E07-E09-pruning-smoke",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "smoke",
+ "hypothesis": "Causal-intervention neuron pruning preserves accuracy better than magnitude/random at 50-75% sparsity; recovery fine-tuning restores accuracy; structured pruning yields measured latency gains.",
+ "architecture_identity": "MLP128 -> compacted MLP",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "fracs": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "recovery_epochs": 10,
+  "causal_set": "val[:500]"
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:31:08.659762+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "smoke",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "causal@0.25": 0.9557499885559082,
+  "magnitude@0.25": 0.953000009059906,
+  "random@0.25": 0.9510000050067902,
+  "small_dense_scratch@0.25": 0.9557499885559082,
+  "causal@0.5": 0.9557500183582306,
+  "magnitude@0.5": 0.9474999904632568,
+  "random@0.5": 0.9425000250339508,
+  "small_dense_scratch@0.5": 0.9555000066757202,
+  "causal@0.75": 0.9614999890327454,
+  "magnitude@0.75": 0.9527499973773956,
+  "random@0.75": 0.9417499899864197,
+  "small_dense_scratch@0.75": 0.9614999890327454
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "causal_vs_magnitude@0.5": {
+   "diff": -0.2369999885559082,
+   "diff_lo": -0.33899998664855957,
+   "diff_hi": -0.13499999046325684,
+   "p": 0.2587340614867279,
+   "dz": -1.6429833547329307,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "causal_vs_random@0.5": {
+   "diff": -0.13750001788139343,
+   "diff_lo": -0.234499990940094,
+   "diff_hi": -0.04050004482269287,
+   "p": 0.3911246528120681,
+   "dz": -1.0023424954805582,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "taylor_vs_magnitude@0.5": {
+   "diff": -0.1199999749660492,
+   "diff_lo": -0.12199997901916504,
+   "diff_hi": -0.11799997091293335,
+   "p": 0.010609370974600163,
+   "dz": -42.42631204097588,
+   "n": 2,
+   "p_holm": 0.07426559682220114
+  },
+  "causal_vs_small_dense_scratch@0.5": {
+   "diff": 0.000250011682510376,
+   "diff_lo": -0.002499997615814209,
+   "diff_hi": 0.003000020980834961,
+   "p": 0.9422816350274829,
+   "dz": 0.06428522121239715,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "causal_vs_magnitude@0.75": {
+   "diff": -0.48899999260902405,
+   "diff_lo": -0.49449998140335083,
+   "diff_hi": -0.48350000381469727,
+   "p": 0.007160028692701529,
+   "dz": -62.868348228396094,
+   "n": 2,
+   "p_holm": 0.05728022954161223
+  },
+  "causal_vs_random@0.75": {
+   "diff": -0.3762499988079071,
+   "diff_lo": -0.49000000953674316,
+   "diff_hi": -0.26249998807907104,
+   "p": 0.186904571525573,
+   "dz": -2.338891432834451,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "taylor_vs_magnitude@0.75": {
+   "diff": -0.3922500014305115,
+   "diff_lo": -0.6110000014305115,
+   "diff_hi": -0.17350000143051147,
+   "p": 0.32386151218916087,
+   "dz": -1.2679434785460464,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "causal_vs_small_dense_scratch@0.75": {
+   "diff": 0.0,
+   "diff_lo": -0.0015000104904174805,
+   "diff_hi": 0.0015000104904174805,
+   "p": 1.0,
+   "dz": 0.0,
+   "n": 2,
+   "p_holm": 1.0
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "CPU wall-clock micro-benchmarks are noisy; tiny networks are overhead-dominated"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29
+ ],
+ "reproduction_command": "python experiments/e05_e09_distil_prune.py smoke e07",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "9251f330896e37316d047f5d5735989f37c019e9f9ddabb0c2c41c04f025b6f6"
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E08-platonic-pruning-pilot",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "pilot",
+ "hypothesis": "B's encoder can be removed and replaced by an aligned map from co-deployed A's representation without losing more than 2 points of B accuracy (non-inferiority), reducing MACs.",
+ "architecture_identity": "2x MLP64 specialists -> 1 encoder + map",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "margin": 0.02,
+  "calib_n": 1000
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:49:57.356218+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "pilot",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "shared_encoder_new_head_labels": 0.4794000029563904,
+  "substitute_procrustes": 0.3855000019073486,
+  "substitute_random_map": 0.30370000302791594,
+  "substitute_ridge": 0.6430999994277954,
+  "substitute_ridge+head_distil": 0.6560999989509583,
+  "b_native": 0.9603999853134155
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "shared_encoder_new_head_labels": {
+   "diff": -0.4809999823570251,
+   "diff_lo": -0.49639998078346254,
+   "diff_hi": -0.4597999811172485,
+   "p": 1.6085467620664408e-06,
+   "dz": -19.63673749119606,
+   "n": 5,
+   "non_inferior_at_margin": false
+  },
+  "substitute_procrustes": {
+   "diff": -0.5748999834060669,
+   "diff_lo": -0.5769999861717224,
+   "diff_hi": -0.5735999822616578,
+   "p": 6.466017420370134e-11,
+   "dz": -246.82617701876657,
+   "n": 5,
+   "non_inferior_at_margin": false
+  },
+  "substitute_random_map": {
+   "diff": -0.6566999822854995,
+   "diff_lo": -0.6861999869346619,
+   "diff_hi": -0.6271999835968017,
+   "p": 2.755983500093149e-06,
+   "dz": -17.159025572983456,
+   "n": 5,
+   "non_inferior_at_margin": false
+  },
+  "substitute_ridge": {
+   "diff": -0.31729998588562014,
+   "diff_lo": -0.336299991607666,
+   "diff_hi": -0.28949997425079343,
+   "p": 2.3708252739849706e-05,
+   "dz": -9.997353176785385,
+   "n": 5,
+   "non_inferior_at_margin": false
+  },
+  "substitute_ridge+head_distil": {
+   "diff": -0.30429998636245725,
+   "diff_lo": -0.32899998426437377,
+   "diff_hi": -0.2717999815940857,
+   "p": 6.124032643445328e-05,
+   "dz": -7.869922215155711,
+   "n": 5,
+   "non_inferior_at_margin": false
+  },
+  "cost": {
+   "original_system_macs": 10752,
+   "substitute_macs": 9728,
+   "substitute+adapter_macs": 13824,
+   "shared_new_head_macs": 5632,
+   "original_params": 11016,
+   "substitute_params": 9928,
+   "note": "map can be folded into B's head (W_head @ W_map) at zero extra inference cost once fixed",
+   "lat1024_orig_us": 1085.318500008725,
+   "lat1024_folded_us": 833.2365000023856,
+   "lat1_orig_us": 140.37150001968257,
+   "lat1_folded_us": 77.92650001647417
+  }
+ },
+ "failure_classifications": [
+  "shared_encoder_new_head_labels",
+  "substitute_procrustes",
+  "substitute_random_map",
+  "substitute_ridge",
+  "substitute_ridge+head_distil"
+ ],
+ "known_limitations": [
+  "A and B see identical inputs; consolidation of different-input modules untested",
+  "synthetic linear rules share input information"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29,
+  101,
+  202,
+  303
+ ],
+ "reproduction_command": "python experiments/e05_e09_distil_prune.py pilot e08",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "8057be79bbc436bda682b2653ce45e31cd214f5011879002f6a8683560f5af9d"
+}

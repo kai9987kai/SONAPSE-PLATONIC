@@ -1,0 +1,155 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E11-grafts-pilot",
+ "parent_experiment_ids": [
+  "exp_supermix_42_a6ad6cc9"
+ ],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "pilot",
+ "hypothesis": "Aligned Platonic grafts transfer a capability into a frozen SONAPSE-CONNECTOME-topology recipient better than a parameter-matched linear graft and without disturbing the recipient's original task.",
+ "architecture_identity": "ConnectomeNet(seed137 topology) + PlatonicGraft{direct,local,hybrid,linear}; donors genuine central_moe / ConnectomeNet(seed42)",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "labels": 300,
+  "epochs": 150
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:53:44.376839+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "pilot",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "central_moe:direct": 0.8094000101089478,
+  "central_moe:hybrid": 0.7889000058174134,
+  "central_moe:linear": 0.807700002193451,
+  "central_moe:local": 0.7419999837875366,
+  "connectome42_transplant:direct": 0.9017000079154969,
+  "connectome42_transplant:hybrid": 0.8901999950408935,
+  "connectome42_transplant:linear": 0.9019999980926514,
+  "connectome42_transplant:local": 0.846400010585785,
+  "donor_alone:central_moe": 0.8165000081062317,
+  "donor_alone:connectome42": 0.9646000027656555,
+  "no_donor_new_head": 0.5513000071048737,
+  "recipient_full_finetune": 0.87260000705719
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [
+  "49622403356c763537136a853886238529baf2bdaf7ab8587fcfedd382919ff5",
+  "66efd93e8320adf7132a6c58d4d359ba87afd1ea1b5f37c1beb235529a1cdef0",
+  "05b88d15ffb5dc41f973ea3f45f23490aa4aa5000fc4d676185dd16e39bbce66"
+ ],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "central_moe:direct_vs_central_moe:linear": {
+   "diff": 0.0017000079154968263,
+   "diff_lo": -0.006599998474121094,
+   "diff_hi": 0.010400009155273438,
+   "p": 0.739614086124733,
+   "dz": 0.1593426338324167,
+   "n": 5,
+   "p_holm": 1.0
+  },
+  "central_moe:local_vs_central_moe:linear": {
+   "diff": -0.0657000184059143,
+   "diff_lo": -0.0815000057220459,
+   "diff_hi": -0.04830002784729004,
+   "p": 0.0023880171805979594,
+   "dz": -3.059708103193961,
+   "n": 5,
+   "p_holm": 0.014328103083587757
+  },
+  "central_moe:hybrid_vs_central_moe:linear": {
+   "diff": -0.018799996376037596,
+   "diff_lo": -0.025599992275238036,
+   "diff_hi": -0.008899998664855958,
+   "p": 0.01883439562109741,
+   "dz": -1.7068005189303022,
+   "n": 5,
+   "p_holm": 0.07533758248438964
+  },
+  "central_moe:direct_vs_no_donor_new_head": {
+   "diff": 0.2581000030040741,
+   "diff_lo": 0.23320001363754272,
+   "diff_hi": 0.29519999623298643,
+   "p": 0.0001760412588553796,
+   "dz": 6.021408706635879,
+   "n": 5,
+   "p_holm": 0.0012322888119876572
+  },
+  "connectome42_transplant:direct_vs_connectome42_transplant:linear": {
+   "diff": -0.000299990177154541,
+   "diff_lo": -0.007899999618530273,
+   "diff_hi": 0.010599994659423828,
+   "p": 0.9595264226535893,
+   "dz": -0.024148436353307275,
+   "n": 5,
+   "p_holm": 1.0
+  },
+  "connectome42_transplant:local_vs_connectome42_transplant:linear": {
+   "diff": -0.055599987506866455,
+   "diff_lo": -0.07079998254776002,
+   "diff_hi": -0.04079998731613159,
+   "p": 0.003234688097224754,
+   "dz": -2.8197569198750436,
+   "n": 5,
+   "p_holm": 0.01617344048612377
+  },
+  "connectome42_transplant:hybrid_vs_connectome42_transplant:linear": {
+   "diff": -0.011800003051757813,
+   "diff_lo": -0.01919999122619629,
+   "diff_hi": -0.006400001049041748,
+   "p": 0.038585649019359874,
+   "dz": -1.3573547224632951,
+   "n": 5,
+   "p_holm": 0.11575694705807962
+  },
+  "connectome42_transplant:direct_vs_no_donor_new_head": {
+   "diff": 0.35040000081062317,
+   "diff_lo": 0.32120001316070557,
+   "diff_hi": 0.38629999160766604,
+   "p": 5.892650951208674e-05,
+   "dz": 7.946879722688171,
+   "n": 5,
+   "p_holm": 0.00047141207609669393
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "donor must still run at inference (graft is not consolidation)",
+  "retention is structurally guaranteed since core frozen and graft only on new path"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29,
+  101,
+  202,
+  303
+ ],
+ "reproduction_command": "python experiments/e10_e15_structure.py pilot e11",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "909057673f095d8ebe9cfe464fdbbd1a0084d36f5c5b1d13925f6d9a3635af93"
+}

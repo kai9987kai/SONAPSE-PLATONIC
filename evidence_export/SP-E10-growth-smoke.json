@@ -1,0 +1,103 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E10-growth-smoke",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "smoke",
+ "hypothesis": "Plateau-triggered function-preserving neurogenesis beats random-time growth and a fixed network of the same final size.",
+ "architecture_identity": "MLP widen 4->32",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320; 3-task conditioned",
+ "dataset_revision": null,
+ "training_config": {
+  "epochs": 120,
+  "step": 4,
+  "budget": 32
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:35:51.939830+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "smoke",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "fixed_small": 0.6419166922569275,
+  "fixed_budget": 0.9426666796207428,
+  "growth_on_plateau": 0.8946666419506073,
+  "random_growth": 0.862666666507721,
+  "fixed_matched_final": 0.903083324432373
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "growth_on_plateau_vs_fixed_small": {
+   "diff": 0.2527499496936798,
+   "diff_lo": 0.2514999508857727,
+   "diff_hi": 0.2539999485015869,
+   "p": 0.0031484376938110824,
+   "dz": 142.97709905195498,
+   "n": 2,
+   "p_holm": 0.01259375077524433
+  },
+  "growth_on_plateau_vs_random_growth": {
+   "diff": 0.03199997544288635,
+   "diff_lo": -0.014833331108093262,
+   "diff_hi": 0.07883328199386597,
+   "p": 0.6184024942735041,
+   "dz": 0.48314759942984714,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "growth_on_plateau_vs_fixed_matched_final": {
+   "diff": -0.008416682481765747,
+   "diff_lo": -0.022000014781951904,
+   "diff_hi": 0.00516664981842041,
+   "p": 0.6468474878902986,
+   "dz": -0.43814677624201354,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "growth_on_plateau_vs_fixed_budget": {
+   "diff": -0.0480000376701355,
+   "diff_lo": -0.053000032901763916,
+   "diff_hi": -0.04300004243850708,
+   "p": 0.06607614210705835,
+   "dz": -6.788236900519694,
+   "n": 2,
+   "p_holm": 0.19822842632117504
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "tiny budget; single trigger rule"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29
+ ],
+ "reproduction_command": "python experiments/e10_e15_structure.py smoke e10",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "ca0ef886097c373f58e4985998b716bfbe9c09ecfbff744ee83567dae4b68ee1"
+}

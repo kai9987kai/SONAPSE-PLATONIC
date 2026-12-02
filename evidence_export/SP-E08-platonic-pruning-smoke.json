@@ -1,0 +1,132 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E08-platonic-pruning-smoke",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "smoke",
+ "hypothesis": "B's encoder can be removed and replaced by an aligned map from co-deployed A's representation without losing more than 2 points of B accuracy (non-inferiority), reducing MACs.",
+ "architecture_identity": "2x MLP64 specialists -> 1 encoder + map",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "margin": 0.02,
+  "calib_n": 1000
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:31:38.534420+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "smoke",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "shared_encoder_new_head_labels": 0.4892500042915344,
+  "substitute_procrustes": 0.38449999690055847,
+  "substitute_random_map": 0.31200000643730164,
+  "substitute_ridge": 0.6612499952316284,
+  "substitute_ridge+head_distil": 0.6767500042915344,
+  "b_native": 0.9607499837875366
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "shared_encoder_new_head_labels": {
+   "diff": -0.4714999794960022,
+   "diff_lo": -0.5034999847412109,
+   "diff_hi": -0.43949997425079346,
+   "p": 0.04314028551095859,
+   "dz": -10.418774318196723,
+   "n": 2,
+   "non_inferior_at_margin": false
+  },
+  "substitute_procrustes": {
+   "diff": -0.5762499868869781,
+   "diff_lo": -0.5789999961853027,
+   "diff_hi": -0.5734999775886536,
+   "p": 0.003038085974983034,
+   "dz": -148.17050750871584,
+   "n": 2,
+   "non_inferior_at_margin": false
+  },
+  "substitute_random_map": {
+   "diff": -0.648749977350235,
+   "diff_lo": -0.6784999966621399,
+   "diff_hi": -0.6189999580383301,
+   "p": 0.029173320924029706,
+   "dz": -15.41967094103366,
+   "n": 2,
+   "non_inferior_at_margin": false
+  },
+  "substitute_ridge": {
+   "diff": -0.2994999885559082,
+   "diff_lo": -0.3360000252723694,
+   "diff_hi": -0.262999951839447,
+   "p": 0.07720407792382279,
+   "dz": -5.80214410517746,
+   "n": 2,
+   "non_inferior_at_margin": false
+  },
+  "substitute_ridge+head_distil": {
+   "diff": -0.2839999794960022,
+   "diff_lo": -0.328499972820282,
+   "diff_hi": -0.2394999861717224,
+   "p": 0.09894748912650297,
+   "dz": -4.512771718752022,
+   "n": 2,
+   "non_inferior_at_margin": false
+  },
+  "cost": {
+   "original_system_macs": 10752,
+   "substitute_macs": 9728,
+   "substitute+adapter_macs": 13824,
+   "shared_new_head_macs": 5632,
+   "original_params": 11016,
+   "substitute_params": 9928,
+   "note": "map can be folded into B's head (W_head @ W_map) at zero extra inference cost once fixed",
+   "lat1024_orig_us": 1171.6789999991306,
+   "lat1024_folded_us": 663.0080000104499,
+   "lat1_orig_us": 261.3565000137896,
+   "lat1_folded_us": 183.59749999945052
+  }
+ },
+ "failure_classifications": [
+  "shared_encoder_new_head_labels",
+  "substitute_procrustes",
+  "substitute_random_map",
+  "substitute_ridge",
+  "substitute_ridge+head_distil"
+ ],
+ "known_limitations": [
+  "A and B see identical inputs; consolidation of different-input modules untested",
+  "synthetic linear rules share input information"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29
+ ],
+ "reproduction_command": "python experiments/e05_e09_distil_prune.py smoke e08",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "aa8bf9afe66fc4ae8cc9dd0b85844bddb15f716e22ca0bb70362fdccfa33a030"
+}

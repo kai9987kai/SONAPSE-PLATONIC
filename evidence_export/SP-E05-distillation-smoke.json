@@ -1,0 +1,142 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E05-distillation-smoke",
+ "parent_experiment_ids": [
+  "exp_supermix_42_03e3fc46",
+  "exp_supermix_42_3a36b9e0",
+  "exp_supermix_42_a6ad6cc9"
+ ],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "smoke",
+ "hypothesis": "Evidence-weighted multi-teacher KD (genuine SUPERMIX-central MoE + local specialists) into a 16-unit student beats supervised training on 150 labels and single-teacher KD.",
+ "architecture_identity": "student MLP16; teachers central_moe x3 (genuine), MLP128, GRU48, Transformer32",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "n_labels": 150,
+  "transfer_set": 3000,
+  "T": 2.0,
+  "epochs": 80
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:28:21.303634+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "smoke",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "kd_best+fitnet_repr": 0.9697500169277191,
+  "kd_best+relational": 0.9684999883174896,
+  "kd_best_genuine_central": 0.8389999866485596,
+  "kd_best_teacher": 0.9677499830722809,
+  "kd_multi_evidence": 0.9622499942779541,
+  "kd_multi_uniform": 0.9259999990463257,
+  "supervised_only": 0.831250011920929
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [
+  "621c33e14b4663b459abf335a7f773ff4f4d3884759c426f48b3c9b6f6ed19c2",
+  "7769370d01c9adc6e797371a7da35ffcdaa047717fc417ff17d0fae348b0552a",
+  "49622403356c763537136a853886238529baf2bdaf7ab8587fcfedd382919ff5"
+ ],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "kd_multi_evidence_vs_supervised_only": {
+   "diff": 0.13099998235702515,
+   "diff_lo": 0.11250001192092896,
+   "diff_hi": 0.14949995279312134,
+   "p": 0.08931357320885447,
+   "dz": 5.007087777785513,
+   "n": 2,
+   "p_holm": 0.44656786604427234
+  },
+  "kd_best_teacher_vs_supervised_only": {
+   "diff": 0.13649997115135193,
+   "diff_lo": 0.12099999189376831,
+   "diff_hi": 0.15199995040893555,
+   "p": 0.07198174823917777,
+   "dz": 6.227108670849676,
+   "n": 2,
+   "p_holm": 0.43189048943506664
+  },
+  "kd_best_genuine_central_vs_supervised_only": {
+   "diff": 0.007749974727630615,
+   "diff_lo": -0.00550001859664917,
+   "diff_hi": 0.0209999680519104,
+   "p": 0.6630717998104574,
+   "dz": 0.4135896184860794,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "kd_multi_evidence_vs_kd_best_teacher": {
+   "diff": -0.005499988794326782,
+   "diff_lo": -0.008499979972839355,
+   "diff_hi": -0.002499997615814209,
+   "p": 0.3178937545969065,
+   "dz": -1.2963636029245718,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "kd_multi_evidence_vs_kd_multi_uniform": {
+   "diff": 0.03624999523162842,
+   "diff_lo": 0.03450000286102295,
+   "diff_hi": 0.03799998760223389,
+   "p": 0.03070939670144695,
+   "dz": 14.64727382634017,
+   "n": 2,
+   "p_holm": 0.21496577691012864
+  },
+  "kd_best+fitnet_repr_vs_kd_best_teacher": {
+   "diff": 0.0020000338554382324,
+   "diff_lo": -0.0009999871253967285,
+   "diff_hi": 0.005000054836273193,
+   "p": 0.6256629975230769,
+   "dz": 0.47140920374144885,
+   "n": 2,
+   "p_holm": 1.0
+  },
+  "kd_best+relational_vs_kd_best_teacher": {
+   "diff": 0.0007500052452087402,
+   "diff_lo": -0.002499997615814209,
+   "diff_hi": 0.0040000081062316895,
+   "p": 0.8556145162719584,
+   "dz": 0.16317948552379283,
+   "n": 2,
+   "p_holm": 1.0
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "local teachers trained on 3000 labels (more than student)",
+  "synthetic task"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29
+ ],
+ "reproduction_command": "python experiments/e05_e09_distil_prune.py smoke e05",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "dfb6be6a6a060d64fbcb1183236941cef0779a53bbf367ef0d1f7be3be84d6bf"
+}

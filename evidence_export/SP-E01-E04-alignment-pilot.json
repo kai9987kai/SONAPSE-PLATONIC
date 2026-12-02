@@ -1,0 +1,144 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E01-E04-alignment-pilot",
+ "parent_experiment_ids": [
+  "exp_supermix_42_03e3fc46",
+  "exp_supermix_42_3a36b9e0",
+  "exp_supermix_42_a6ad6cc9"
+ ],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "pilot",
+ "hypothesis": "Procrustes-aligned donor representations injected into an independently trained recipient's head reproduce the donor-input's correct behaviour above random/shuffled/off-task controls, across architectures.",
+ "architecture_identity": "mlp,gru,transformer,connectome(SONAPSE-CONNECTOME seed42 topology),central_moe(genuine)",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "methods": {
+   "procrustes": {},
+   "ridge": {},
+   "pca_procrustes": {
+    "k": 16
+   },
+   "whitened_procrustes": {},
+   "cca": {
+    "k": 16
+   }
+  },
+  "calib": "train groups 0-4 n=500",
+  "eval": "test groups 5-7"
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:29:14.710952+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "pilot",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "procrustes_cross_mean": 0.9053599981466929,
+  "random_map_mean": 0.26282666659603515,
+  "shuffled_mean": 0.2854799999545018,
+  "ridge_cross_mean": 0.9217333324750264,
+  "native_recipient_mean": 0.9276000022888183
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [
+  "621c33e14b4663b459abf335a7f773ff4f4d3884759c426f48b3c9b6f6ed19c2",
+  "7769370d01c9adc6e797371a7da35ffcdaa047717fc417ff17d0fae348b0552a",
+  "49622403356c763537136a853886238529baf2bdaf7ab8587fcfedd382919ff5"
+ ],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "procrustes_vs_random": {
+   "diff": 0.6425333315506577,
+   "diff_lo": 0.5938666641836365,
+   "diff_hi": 0.6846666649108132,
+   "p": 1.7547355672200896e-05,
+   "dz": 10.783482706143769,
+   "n": 5,
+   "p_holm": 7.018942268880358e-05
+  },
+  "procrustes_vs_shuffled": {
+   "diff": 0.6198799981921911,
+   "diff_lo": 0.5860933285454909,
+   "diff_hi": 0.6536666678388914,
+   "p": 6.870644342192797e-06,
+   "dz": 13.646701904609136,
+   "n": 5,
+   "p_holm": 3.435322171096398e-05
+  },
+  "ridge_vs_procrustes": {
+   "diff": 0.016373334328333544,
+   "diff_lo": 0.01359999656677251,
+   "diff_hi": 0.0190666671593984,
+   "p": 0.00042275091000958895,
+   "dz": 4.812631191924582,
+   "n": 5,
+   "p_holm": 0.0008808343745355914
+  },
+  "cca_vs_procrustes": {
+   "diff": -0.1865466644366582,
+   "diff_lo": -0.21332000136375423,
+   "diff_hi": -0.15794665853182477,
+   "p": 0.0002936114581785305,
+   "dz": -5.284395692973479,
+   "n": 5,
+   "p_holm": 0.0008808343745355914
+  },
+  "whitened_vs_procrustes": {
+   "diff": 0.005293333530426048,
+   "diff_lo": 0.0029733335971832585,
+   "diff_hi": 0.008133331934610988,
+   "p": 0.025066350322762047,
+   "dz": 1.5618855406541525,
+   "n": 5,
+   "p_holm": 0.025066350322762047
+  },
+  "procrustes_vs_offtask": {
+   "diff": 0.6127999925613403,
+   "diff_lo": 0.6084799909591674,
+   "diff_hi": 0.61807999253273,
+   "p": 2.2250390453578894e-09,
+   "dz": 101.90710450167832,
+   "n": 5,
+   "p_holm": 1.3350234272147337e-08
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "Synthetic linear-rule 4-class task reconstructed from central adapter; not language/factual recall",
+  "single intervention layer per model (head input)",
+  "central_moe donor is one fixed checkpoint across seeds"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29,
+  101,
+  202,
+  303
+ ],
+ "reproduction_command": "python experiments/e01_e04_alignment.py pilot",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "a80fb4f390ca6e4f93ec4ecbb9e75ade2566871c3314a16ddf39658684c00d10"
+}

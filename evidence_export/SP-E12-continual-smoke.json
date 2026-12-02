@@ -1,0 +1,93 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E12-continual-smoke",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "smoke",
+ "hypothesis": "Offline consolidation (replay + KD from pre-task snapshot) retains historical rules better than ordinary replay at equal epoch budget.",
+ "architecture_identity": "MLP64 task-conditioned",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320; sequence 42->137->2026",
+ "dataset_revision": null,
+ "training_config": {
+  "epochs_per_task": 30,
+  "buffer_per_task": 200
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:40:04.222041+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "smoke",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "naive_avg_final": 0.5315833389759064,
+  "replay_avg_final": 0.8447499970595043,
+  "ewc_avg_final": 0.5682499905427296,
+  "replay+consolidation_avg_final": 0.8333333432674408,
+  "joint_upper_bound_avg_final": 0.9294166763623556
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "replay_vs_naive": {
+   "diff": 0.31316665808359784,
+   "diff_lo": 0.3121666411558788,
+   "diff_hi": 0.3141666750113169,
+   "p": 0.002032874089897213,
+   "dz": 221.43851912340003,
+   "n": 2,
+   "p_holm": 0.0060986222696916385
+  },
+  "ewc_vs_naive": {
+   "diff": 0.036666651566823305,
+   "diff_lo": 0.034833312034606934,
+   "diff_hi": 0.03849999109903968,
+   "p": 0.0318046229469816,
+   "dz": 14.142081982468898,
+   "n": 2,
+   "p_holm": 0.0636092458939632
+  },
+  "replay+consolidation_vs_replay": {
+   "diff": -0.011416653792063414,
+   "diff_lo": -0.016499996185302734,
+   "diff_hi": -0.006333311398824093,
+   "p": 0.2666815880026306,
+   "dz": -1.5880876577512668,
+   "n": 2,
+   "p_holm": 0.2666815880026306
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "consolidation is an engineering mechanism, not a model of sleep"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29
+ ],
+ "reproduction_command": "python experiments/e10_e15_structure.py smoke e12",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "06783abb7e17177a8fa4a184f2d1e194ad0a3d0b92a1de575ea249ca26a5331f"
+}

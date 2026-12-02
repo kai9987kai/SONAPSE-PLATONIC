@@ -1,0 +1,832 @@
+{
+ "tier": "pilot",
+ "seeds": [
+  11,
+  29,
+  101,
+  202,
+  303
+ ],
+ "summary": {
+  "central_moe:direct": {
+   "test42": {
+    "mean": 0.8094000101089478,
+    "lo": 0.798800015449524,
+    "hi": 0.8183000206947326,
+    "sd": 0.012126421066470506,
+    "n": 5
+   },
+   "causal": 0.4314000070095062,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "central_moe:hybrid": {
+   "test42": {
+    "mean": 0.7889000058174134,
+    "lo": 0.7803000092506409,
+    "hi": 0.7983999967575073,
+    "sd": 0.01187118327192008,
+    "n": 5
+   },
+   "causal": 0.3884000062942505,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "central_moe:linear": {
+   "test42": {
+    "mean": 0.807700002193451,
+    "lo": 0.8037000060081482,
+    "hi": 0.8120999932289124,
+    "sd": 0.005345551409144578,
+    "n": 5
+   },
+   "causal": 0.4522000074386597,
+   "retention137_delta": 0.0,
+   "trainable": 1495
+  },
+  "central_moe:local": {
+   "test42": {
+    "mean": 0.7419999837875366,
+    "lo": 0.7246999859809875,
+    "hi": 0.759499979019165,
+    "sd": 0.023305038050523627,
+    "n": 5
+   },
+   "causal": 0.35099998116493225,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "connectome42_transplant:direct": {
+   "test42": {
+    "mean": 0.9017000079154969,
+    "lo": 0.8932000160217285,
+    "hi": 0.908900010585785,
+    "sd": 0.010287129569790937,
+    "n": 5
+   },
+   "causal": 0.536000007390976,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "connectome42_transplant:hybrid": {
+   "test42": {
+    "mean": 0.8901999950408935,
+    "lo": 0.8806999921798706,
+    "hi": 0.8996999979019165,
+    "sd": 0.012627356028028884,
+    "n": 5
+   },
+   "causal": 0.5086999952793121,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "connectome42_transplant:linear": {
+   "test42": {
+    "mean": 0.9019999980926514,
+    "lo": 0.8878000020980835,
+    "hi": 0.9156999826431275,
+    "sd": 0.018313230083361925,
+    "n": 5
+   },
+   "causal": 0.541399997472763,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "connectome42_transplant:local": {
+   "test42": {
+    "mean": 0.846400010585785,
+    "lo": 0.8295000076293946,
+    "hi": 0.866100013256073,
+    "sd": 0.022851149968006884,
+    "n": 5
+   },
+   "causal": 0.4542000114917755,
+   "retention137_delta": 0.0,
+   "trainable": 711
+  },
+  "donor_alone:central_moe": {
+   "test42": {
+    "mean": 0.8165000081062317,
+    "lo": 0.8165000081062317,
+    "hi": 0.8165000081062317,
+    "sd": 0.0,
+    "n": 5
+   },
+   "causal": NaN,
+   "retention137_delta": NaN,
+   "trainable": 0
+  },
+  "donor_alone:connectome42": {
+   "test42": {
+    "mean": 0.9646000027656555,
+    "lo": 0.9614999771118165,
+    "hi": 0.9687000155448914,
+    "sd": 0.004722305040005881,
+    "n": 5
+   },
+   "causal": NaN,
+   "retention137_delta": NaN,
+   "trainable": 0
+  },
+  "no_donor_new_head": {
+   "test42": {
+    "mean": 0.5513000071048737,
+    "lo": 0.5165000140666962,
+    "hi": 0.5773000001907349,
+    "sd": 0.041805498176121794,
+    "n": 5
+   },
+   "causal": 0.0,
+   "retention137_delta": 0.0,
+   "trainable": 140
+  },
+  "recipient_full_finetune": {
+   "test42": {
+    "mean": 0.87260000705719,
+    "lo": 0.8650900021195411,
+    "hi": 0.8812000155448914,
+    "sd": 0.010448697494494357,
+    "n": 5
+   },
+   "causal": 0.0,
+   "retention137_delta": -0.6807000041007996,
+   "trainable": 1874
+  },
+  "tests": {
+   "central_moe:direct_vs_central_moe:linear": {
+    "diff": 0.0017000079154968263,
+    "diff_lo": -0.006599998474121094,
+    "diff_hi": 0.010400009155273438,
+    "p": 0.739614086124733,
+    "dz": 0.1593426338324167,
+    "n": 5,
+    "p_holm": 1.0
+   },
+   "central_moe:local_vs_central_moe:linear": {
+    "diff": -0.0657000184059143,
+    "diff_lo": -0.0815000057220459,
+    "diff_hi": -0.04830002784729004,
+    "p": 0.0023880171805979594,
+    "dz": -3.059708103193961,
+    "n": 5,
+    "p_holm": 0.014328103083587757
+   },
+   "central_moe:hybrid_vs_central_moe:linear": {
+    "diff": -0.018799996376037596,
+    "diff_lo": -0.025599992275238036,
+    "diff_hi": -0.008899998664855958,
+    "p": 0.01883439562109741,
+    "dz": -1.7068005189303022,
+    "n": 5,
+    "p_holm": 0.07533758248438964
+   },
+   "central_moe:direct_vs_no_donor_new_head": {
+    "diff": 0.2581000030040741,
+    "diff_lo": 0.23320001363754272,
+    "diff_hi": 0.29519999623298643,
+    "p": 0.0001760412588553796,
+    "dz": 6.021408706635879,
+    "n": 5,
+    "p_holm": 0.0012322888119876572
+   },
+   "connectome42_transplant:direct_vs_connectome42_transplant:linear": {
+    "diff": -0.000299990177154541,
+    "diff_lo": -0.007899999618530273,
+    "diff_hi": 0.010599994659423828,
+    "p": 0.9595264226535893,
+    "dz": -0.024148436353307275,
+    "n": 5,
+    "p_holm": 1.0
+   },
+   "connectome42_transplant:local_vs_connectome42_transplant:linear": {
+    "diff": -0.055599987506866455,
+    "diff_lo": -0.07079998254776002,
+    "diff_hi": -0.04079998731613159,
+    "p": 0.003234688097224754,
+    "dz": -2.8197569198750436,
+    "n": 5,
+    "p_holm": 0.01617344048612377
+   },
+   "connectome42_transplant:hybrid_vs_connectome42_transplant:linear": {
+    "diff": -0.011800003051757813,
+    "diff_lo": -0.01919999122619629,
+    "diff_hi": -0.006400001049041748,
+    "p": 0.038585649019359874,
+    "dz": -1.3573547224632951,
+    "n": 5,
+    "p_holm": 0.11575694705807962
+   },
+   "connectome42_transplant:direct_vs_no_donor_new_head": {
+    "diff": 0.35040000081062317,
+    "diff_lo": 0.32120001316070557,
+    "diff_hi": 0.38629999160766604,
+    "p": 5.892650951208674e-05,
+    "dz": 7.946879722688171,
+    "n": 5,
+    "p_holm": 0.00047141207609669393
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 11,
+   "donor": "central_moe",
+   "arm": "central_moe:direct",
+   "mode": "direct",
+   "test42": 0.7910000085830688,
+   "causal_contribution": 0.44200000166893005,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "central_moe",
+   "arm": "central_moe:local",
+   "mode": "local",
+   "test42": 0.7279999852180481,
+   "causal_contribution": 0.3584999740123749,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "central_moe",
+   "arm": "central_moe:hybrid",
+   "mode": "hybrid",
+   "test42": 0.7760000228881836,
+   "causal_contribution": 0.406000018119812,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "central_moe",
+   "arm": "central_moe:linear",
+   "mode": "linear",
+   "test42": 0.8015000224113464,
+   "causal_contribution": 0.44700002670288086,
+   "retention137": 0.0,
+   "trainable": 1495
+  },
+  {
+   "seed": 11,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:direct",
+   "mode": "direct",
+   "test42": 0.9100000262260437,
+   "causal_contribution": 0.5790000259876251,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:local",
+   "mode": "local",
+   "test42": 0.8765000104904175,
+   "causal_contribution": 0.5200000107288361,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:hybrid",
+   "mode": "hybrid",
+   "test42": 0.9035000205039978,
+   "causal_contribution": 0.5630000233650208,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:linear",
+   "mode": "linear",
+   "test42": 0.9114999771118164,
+   "causal_contribution": 0.582999974489212,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 11,
+   "donor": "none",
+   "arm": "no_donor_new_head",
+   "mode": null,
+   "test42": 0.5475000143051147,
+   "causal_contribution": 0.0,
+   "retention137": 0.0,
+   "trainable": 140
+  },
+  {
+   "seed": 11,
+   "donor": "none",
+   "arm": "recipient_full_finetune",
+   "mode": null,
+   "test42": 0.8870000243186951,
+   "causal_contribution": 0.0,
+   "retention137": -0.671500027179718,
+   "trainable": 1874
+  },
+  {
+   "seed": 11,
+   "donor": "central_moe",
+   "arm": "donor_alone:central_moe",
+   "mode": null,
+   "test42": 0.8165000081062317,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 11,
+   "donor": "connectome42",
+   "arm": "donor_alone:connectome42",
+   "mode": null,
+   "test42": 0.9624999761581421,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 29,
+   "donor": "central_moe",
+   "arm": "central_moe:direct",
+   "mode": "direct",
+   "test42": 0.8245000243186951,
+   "causal_contribution": 0.43250003457069397,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "central_moe",
+   "arm": "central_moe:local",
+   "mode": "local",
+   "test42": 0.7724999785423279,
+   "causal_contribution": 0.35499998927116394,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "central_moe",
+   "arm": "central_moe:hybrid",
+   "mode": "hybrid",
+   "test42": 0.8065000176429749,
+   "causal_contribution": 0.3680000305175781,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "central_moe",
+   "arm": "central_moe:linear",
+   "mode": "linear",
+   "test42": 0.8065000176429749,
+   "causal_contribution": 0.4820000231266022,
+   "retention137": 0.0,
+   "trainable": 1495
+  },
+  {
+   "seed": 29,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:direct",
+   "mode": "direct",
+   "test42": 0.8855000138282776,
+   "causal_contribution": 0.507500022649765,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:local",
+   "mode": "local",
+   "test42": 0.828000009059906,
+   "causal_contribution": 0.382500022649765,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:hybrid",
+   "mode": "hybrid",
+   "test42": 0.8784999847412109,
+   "causal_contribution": 0.4714999794960022,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:linear",
+   "mode": "linear",
+   "test42": 0.8870000243186951,
+   "causal_contribution": 0.499500036239624,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 29,
+   "donor": "none",
+   "arm": "no_donor_new_head",
+   "mode": null,
+   "test42": 0.5734999775886536,
+   "causal_contribution": 0.0,
+   "retention137": 0.0,
+   "trainable": 140
+  },
+  {
+   "seed": 29,
+   "donor": "none",
+   "arm": "recipient_full_finetune",
+   "mode": null,
+   "test42": 0.8610000014305115,
+   "causal_contribution": 0.0,
+   "retention137": -0.6735000014305115,
+   "trainable": 1874
+  },
+  {
+   "seed": 29,
+   "donor": "central_moe",
+   "arm": "donor_alone:central_moe",
+   "mode": null,
+   "test42": 0.8165000081062317,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 29,
+   "donor": "connectome42",
+   "arm": "donor_alone:connectome42",
+   "mode": null,
+   "test42": 0.9599999785423279,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 101,
+   "donor": "central_moe",
+   "arm": "central_moe:direct",
+   "mode": "direct",
+   "test42": 0.8075000047683716,
+   "causal_contribution": 0.4104999899864197,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "central_moe",
+   "arm": "central_moe:local",
+   "mode": "local",
+   "test42": 0.718999981880188,
+   "causal_contribution": 0.30699998140335083,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "central_moe",
+   "arm": "central_moe:hybrid",
+   "mode": "hybrid",
+   "test42": 0.7804999947547913,
+   "causal_contribution": 0.3935000002384186,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "central_moe",
+   "arm": "central_moe:linear",
+   "mode": "linear",
+   "test42": 0.8044999837875366,
+   "causal_contribution": 0.4519999921321869,
+   "retention137": 0.0,
+   "trainable": 1495
+  },
+  {
+   "seed": 101,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:direct",
+   "mode": "direct",
+   "test42": 0.8995000123977661,
+   "causal_contribution": 0.5175000131130219,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:local",
+   "mode": "local",
+   "test42": 0.8389999866485596,
+   "causal_contribution": 0.42399999499320984,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:hybrid",
+   "mode": "hybrid",
+   "test42": 0.875,
+   "causal_contribution": 0.4830000102519989,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:linear",
+   "mode": "linear",
+   "test42": 0.8790000081062317,
+   "causal_contribution": 0.5300000011920929,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 101,
+   "donor": "none",
+   "arm": "no_donor_new_head",
+   "mode": null,
+   "test42": 0.5705000162124634,
+   "causal_contribution": 0.0,
+   "retention137": 0.0,
+   "trainable": 140
+  },
+  {
+   "seed": 101,
+   "donor": "none",
+   "arm": "recipient_full_finetune",
+   "mode": null,
+   "test42": 0.8725000023841858,
+   "causal_contribution": 0.0,
+   "retention137": -0.6730000078678131,
+   "trainable": 1874
+  },
+  {
+   "seed": 101,
+   "donor": "central_moe",
+   "arm": "donor_alone:central_moe",
+   "mode": null,
+   "test42": 0.8165000081062317,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 101,
+   "donor": "connectome42",
+   "arm": "donor_alone:connectome42",
+   "mode": null,
+   "test42": 0.9645000100135803,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 202,
+   "donor": "central_moe",
+   "arm": "central_moe:direct",
+   "mode": "direct",
+   "test42": 0.8134999871253967,
+   "causal_contribution": 0.4584999978542328,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "central_moe",
+   "arm": "central_moe:local",
+   "mode": "local",
+   "test42": 0.7294999957084656,
+   "causal_contribution": 0.36949998140335083,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "central_moe",
+   "arm": "central_moe:hybrid",
+   "mode": "hybrid",
+   "test42": 0.7929999828338623,
+   "causal_contribution": 0.406499981880188,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "central_moe",
+   "arm": "central_moe:linear",
+   "mode": "linear",
+   "test42": 0.8109999895095825,
+   "causal_contribution": 0.4659999907016754,
+   "retention137": 0.0,
+   "trainable": 1495
+  },
+  {
+   "seed": 202,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:direct",
+   "mode": "direct",
+   "test42": 0.9024999737739563,
+   "causal_contribution": 0.5689999759197235,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:local",
+   "mode": "local",
+   "test42": 0.8245000243186951,
+   "causal_contribution": 0.4780000150203705,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:hybrid",
+   "mode": "hybrid",
+   "test42": 0.8974999785423279,
+   "causal_contribution": 0.5484999716281891,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:linear",
+   "mode": "linear",
+   "test42": 0.909500002861023,
+   "causal_contribution": 0.5645000040531158,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 202,
+   "donor": "none",
+   "arm": "no_donor_new_head",
+   "mode": null,
+   "test42": 0.4805000126361847,
+   "causal_contribution": 0.0,
+   "retention137": 0.0,
+   "trainable": 140
+  },
+  {
+   "seed": 202,
+   "donor": "none",
+   "arm": "recipient_full_finetune",
+   "mode": null,
+   "test42": 0.8644999861717224,
+   "causal_contribution": 0.0,
+   "retention137": -0.7035000026226044,
+   "trainable": 1874
+  },
+  {
+   "seed": 202,
+   "donor": "central_moe",
+   "arm": "donor_alone:central_moe",
+   "mode": null,
+   "test42": 0.8165000081062317,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 202,
+   "donor": "connectome42",
+   "arm": "donor_alone:connectome42",
+   "mode": null,
+   "test42": 0.9725000262260437,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 303,
+   "donor": "central_moe",
+   "arm": "central_moe:direct",
+   "mode": "direct",
+   "test42": 0.8105000257492065,
+   "causal_contribution": 0.41350001096725464,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "central_moe",
+   "arm": "central_moe:local",
+   "mode": "local",
+   "test42": 0.7609999775886536,
+   "causal_contribution": 0.3649999797344208,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "central_moe",
+   "arm": "central_moe:hybrid",
+   "mode": "hybrid",
+   "test42": 0.7885000109672546,
+   "causal_contribution": 0.36800000071525574,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "central_moe",
+   "arm": "central_moe:linear",
+   "mode": "linear",
+   "test42": 0.8149999976158142,
+   "causal_contribution": 0.414000004529953,
+   "retention137": 0.0,
+   "trainable": 1495
+  },
+  {
+   "seed": 303,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:direct",
+   "mode": "direct",
+   "test42": 0.9110000133514404,
+   "causal_contribution": 0.5069999992847443,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:local",
+   "mode": "local",
+   "test42": 0.8640000224113464,
+   "causal_contribution": 0.46650001406669617,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:hybrid",
+   "mode": "hybrid",
+   "test42": 0.8964999914169312,
+   "causal_contribution": 0.47749999165534973,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "connectome42_transplant",
+   "arm": "connectome42_transplant:linear",
+   "mode": "linear",
+   "test42": 0.9229999780654907,
+   "causal_contribution": 0.5299999713897705,
+   "retention137": 0.0,
+   "trainable": 711
+  },
+  {
+   "seed": 303,
+   "donor": "none",
+   "arm": "no_donor_new_head",
+   "mode": null,
+   "test42": 0.5845000147819519,
+   "causal_contribution": 0.0,
+   "retention137": 0.0,
+   "trainable": 140
+  },
+  {
+   "seed": 303,
+   "donor": "none",
+   "arm": "recipient_full_finetune",
+   "mode": null,
+   "test42": 0.878000020980835,
+   "causal_contribution": 0.0,
+   "retention137": -0.6819999814033508,
+   "trainable": 1874
+  },
+  {
+   "seed": 303,
+   "donor": "central_moe",
+   "arm": "donor_alone:central_moe",
+   "mode": null,
+   "test42": 0.8165000081062317,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  },
+  {
+   "seed": 303,
+   "donor": "connectome42",
+   "arm": "donor_alone:connectome42",
+   "mode": null,
+   "test42": 0.9635000228881836,
+   "causal_contribution": null,
+   "retention137": null,
+   "trainable": 0
+  }
+ ]
+}

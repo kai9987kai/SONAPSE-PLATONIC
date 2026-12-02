@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONAPSE-PLATONIC</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--fg:#e6e6e6;--mut:#9aa3ad;--ac:#5fb3ff;--bad:#ff7a6b;--ok:#62d28f;--ln:#2a2f3a}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--fg:#1b1d22;--mut:#5b6470;--ac:#1565c0;--bad:#c62828;--ok:#2e7d32;--ln:#e2e5ea}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+header{display:flex;gap:4px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--ln)}
+header b{margin-right:18px}nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{color:var(--fg);background:var(--card)}main{padding:18px;max-width:1150px;margin:auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.tab{display:none}.tab.on{display:block}
+#log,#chatlog{height:380px;overflow:auto;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px}
+#chatlog{font:14px/1.5 system-ui;white-space:normal}.u{color:var(--ac);margin-top:8px}.r small{color:var(--mut)}
+input,select{background:var(--bg);color:var(--fg);border:1px solid var(--ln);border-radius:6px;padding:8px;font:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}.btn.s{background:var(--card);color:var(--fg);border:1px solid var(--ln)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}td,th{padding:3px 10px;border-bottom:1px solid var(--ln);text-align:left}
+h2{font-size:15px;margin:18px 0 6px}.st{font-weight:600}.st.running{color:var(--ac)}.st.done{color:var(--ok)}.st.failed{color:var(--bad)}
+iframe{width:100%;height:80vh;border:1px solid var(--ln);border-radius:10px;background:#fff}small{color:var(--mut)}
+</style></head><body>
+<header><b>SONAPSE-PLATONIC</b><nav>
+<button data-t="chat" class="on">Chat</button><button data-t="run">Run</button><button data-t="results">Results</button><button data-t="obs">Observatory</button></nav></header>
+<main>
+<section id="chat" class="tab on"><div class="card">
+<small>Specialist-routing chat (non-generative): arithmetic, evidence retrieval over the central reports, the genuine SUPERMIX-central MoE (paste 16 numbers), session memory.</small>
+<div id="chatlog"></div>
+<form id="cf" class="row" style="margin-top:8px"><input id="cm" style="flex:1" placeholder="e.g. what is 2^10 / 3 ?   ·   dual soma dendrite evidence   ·   16 numbers" autocomplete="off"><button class="btn">Send</button></form>
+</div></section>
+
+<section id="run" class="tab"><div class="card">
+<div class="row">
+<select id="act">
+<option value="validate">Validate central artifacts (checksums)</option>
+<option value="test">Run test suite</option>
+<option value="run:alignment:smoke">E01–E04 alignment · smoke (2 seeds)</option>
+<option value="run:distil:smoke">E05–E09 distil / fine-tune / prune · smoke</option>
+<option value="run:structure:smoke">E10–E15 growth / grafts / continual / agent · smoke</option>
+<option value="run:alignment:pilot">E01–E04 alignment · pilot (5 seeds)</option>
+<option value="run:distil:pilot">E05–E09 · pilot (5 seeds, ~25 min)</option>
+<option value="run:structure:pilot">E10–E15 · pilot (5 seeds, ~45 min)</option>
+<option value="discover">Rebuild source inventory / research matrix</option>
+<option value="report">Regenerate results tables</option>
+<option value="observatory">Rebuild observatory</option>
+</select><button class="btn" id="go">Start</button><span id="jst" class="st"></span></div>
+<small>Runs in a background process; this page stays responsive. One experiment at a time. Pilot runs overwrite the recorded pilot results.</small>
+<div id="log" style="margin-top:10px"></div></div>
+<div class="card"><b>Jobs this session</b><div id="jobs"></div></div></section>
+
+<section id="results" class="tab"><div class="card"><div class="row"><button class="btn s" id="rl">Reload</button><small>Rendered from reports/RESULTS_TABLES.md (auto-generated from recorded JSON).</small></div><div id="tables"></div></div></section>
+<section id="obs" class="tab"><div class="row" style="margin-bottom:8px"><button class="btn s" id="or">Reload</button></div><iframe id="ofr"></iframe></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
+ if(b.dataset.t==='results')loadTables(); if(b.dataset.t==='obs'&&!$('#ofr').src)$('#ofr').src='/observatory';});
+$('#cf').onsubmit=async e=>{e.preventDefault();const m=$('#cm').value.trim();if(!m)return;$('#cm').value='';
+ $('#chatlog').insertAdjacentHTML('beforeend',`<div class="u">› ${esc(m)}</div>`);
+ const r=await (await fetch('/api/chat',{method:'POST',body:JSON.stringify({msg:m})})).json();
+ $('#chatlog').insertAdjacentHTML('beforeend',`<div class="r">${esc(r.answer)} <small>[${r.route} · ${(+r.confidence).toFixed(2)}]</small></div>`);$('#chatlog').scrollTop=1e9;};
+let cur=null;
+$('#go').onclick=async()=>{const r=await fetch('/api/run',{method:'POST',body:JSON.stringify({action:$('#act').value})});const j=await r.json();
+ if(!r.ok){$('#jst').textContent=j.error;$('#jst').className='st failed';return;} cur=j.id;poll();};
+async function poll(){if(!cur)return;const j=await (await fetch('/api/job/'+cur)).json();
+ $('#log').textContent=j.log.join('\n');$('#log').scrollTop=1e9;$('#jst').textContent=j.action+' — '+j.status;$('#jst').className='st '+j.status.split(' ')[0];
+ const js=await (await fetch('/api/jobs')).json();$('#jobs').innerHTML='<table>'+js.map(x=>`<tr><td>${x.id}</td><td>${esc(x.action)}</td><td class="st ${x.status.split(' ')[0]}">${esc(x.status)}</td></tr>`).join('')+'</table>';
+ if(j.status==='running')setTimeout(poll,1000);}
+function md(t){let h='',inT=false;for(const l of t.split('\n')){
+ if(/^\|/.test(l)){if(/^\|[-:| ]+\|$/.test(l))continue;const c=l.slice(1,-1).split('|');h+=(inT?'':'<table>')+'<tr>'+c.map(x=>`<td>${esc(x.trim())}</td>`).join('')+'</tr>';inT=true;continue;}
+ if(inT){h+='</table>';inT=false;} if(/^#+ /.test(l))h+=`<h2>${esc(l.replace(/^#+ /,''))}</h2>`;else if(l.trim())h+=`<p>${esc(l)}</p>`;}
+ return h+(inT?'</table>':'');}
+async function loadTables(){const r=await (await fetch('/api/tables')).json();$('#tables').innerHTML=r.md?md(r.md):'<p>No tables yet — run "Regenerate results tables".</p>';}
+$('#rl').onclick=loadTables;$('#or').onclick=()=>$('#ofr').src='/observatory?'+Date.now();
+</script></body></html>

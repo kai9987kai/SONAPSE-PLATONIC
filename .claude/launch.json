@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"sonapse-gui","runtimeExecutable":"python","runtimeArgs":["-X","utf8","-c","import sys; sys.path.insert(0,'src'); from sonapse_platonic.gui import main; main(8777)"],"port":8777}]}

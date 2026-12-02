@@ -1,0 +1,100 @@
+{
+ "schema_version": "1.0.0",
+ "experiment_id": "SP-E06-finetune-smoke",
+ "parent_experiment_ids": [],
+ "project_id": "local:SONAPSE-PLATONIC",
+ "programme": "shared",
+ "repository_url": "local://SONAPSE-PLATONIC",
+ "git_revision": null,
+ "source_modified": false,
+ "adapter_version": "0.1.0",
+ "protocol": "smoke",
+ "hypothesis": "Selective fine-tuning (LoRA / preservation loss) adapts to a new rule with less forgetting than full fine-tuning.",
+ "architecture_identity": "MLP64 two-head",
+ "dataset_identity": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "dataset_revision": null,
+ "training_config": {
+  "new_task_samples": 600,
+  "replay": 200,
+  "epochs": 60
+ },
+ "random_seed": 11,
+ "baseline_identity": null,
+ "hardware_info": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "torch_threads": 4
+ },
+ "dependency_versions": {
+  "torch": "2.11.0+cpu",
+  "numpy": "2.4.3",
+  "python": "3.12.10"
+ },
+ "start_timestamp": "2026-12-02T10:28:56.012121+00:00",
+ "end_timestamp": null,
+ "status": "completed",
+ "runtime_tier": "smoke",
+ "computational_budget": {},
+ "training_steps": 0,
+ "environment_interactions": 0,
+ "evaluation_metrics": {
+  "new_frozen_new_head": 0.5104999840259552,
+  "new_lora_r4": 0.9312500059604645,
+  "new_partial_l2": 0.8272499740123749,
+  "new_full_ft": 0.9115000069141388,
+  "new_full_ft+preserve": 0.9080000221729279,
+  "new_scratch_new_task": 0.9194999933242798,
+  "forget_frozen_new_head": 0.0,
+  "forget_lora_r4": 0.42799998819828033,
+  "forget_partial_l2": 0.038750022649765015,
+  "forget_full_ft": 0.1615000069141388,
+  "forget_full_ft+preserve": 0.041999995708465576
+ },
+ "metric_definitions": {},
+ "sonapse_telemetry": null,
+ "supermix_telemetry": null,
+ "raw_artifact_refs": [],
+ "checkpoint_refs": [],
+ "statistical_results": {
+  "lora_r4_vs_full_ft": {
+   "diff": 0.26649998128414154,
+   "diff_lo": 0.2304999828338623,
+   "diff_hi": 0.3024999797344208,
+   "p": 0.08547998550266334,
+   "dz": 5.234554224005607,
+   "n": 2,
+   "p_holm": 0.11158784385470243
+  },
+  "full_ft+preserve_vs_full_ft": {
+   "diff": -0.11950001120567322,
+   "diff_lo": -0.12999999523162842,
+   "diff_hi": -0.10900002717971802,
+   "p": 0.05579392192735121,
+   "dz": -8.047561602619954,
+   "n": 2,
+   "p_holm": 0.11158784385470243
+  },
+  "frozen_new_head_vs_scratch_new_task": {
+   "diff": -0.4090000092983246,
+   "diff_lo": -0.4514999985694885,
+   "diff_hi": -0.36650002002716064,
+   "p": 0.06591583608027657,
+   "dz": -6.804864778552586,
+   "n": 2,
+   "p_holm": 0.1977475082408297
+  }
+ },
+ "failure_classifications": [],
+ "known_limitations": [
+  "synthetic task"
+ ],
+ "evidence_quality": "reproducible_experiment",
+ "integrity_hash": null,
+ "seeds": [
+  11,
+  29
+ ],
+ "reproduction_command": "python experiments/e05_e09_distil_prune.py smoke e06",
+ "evidence_label": "exploratory",
+ "receipt_sha256": "9bf2e3af9338e2a8f448a381b749c6be7cc03213aafb9ff81c1bfb32112f67b5"
+}

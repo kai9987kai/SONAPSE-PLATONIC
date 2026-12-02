@@ -1,0 +1,40 @@
+{
+ "name": "sonapse_platonic_student_mlp16_r42.safetensors",
+ "sha256": "35aef5d7dd4dcc7c74716089d94754e871403bd029352ebfa9d77040900cadd9",
+ "architecture": "MLP 16->16->16->4 (MaskedLinear; masks all ones)",
+ "params": 612,
+ "task": "4-class linear rule from nexus_research SupermixMoEAdapter seed 42 (synthetic)",
+ "dataset": "nexus_research.SupermixMoEAdapter task rule w_true(seed+100) for seeds 42/137/2026; common N(0,I_16) pool seed 999 (6000) labelled by each rule; frozen central val split = samples 220:320",
+ "training": {
+  "labels": 150,
+  "transfer_set": 3000,
+  "T": 2.0,
+  "epochs": 80,
+  "seed": 11,
+  "teacher": "mlp128",
+  "teacher_val_accs": [
+   0.8410000205039978,
+   0.8339999914169312,
+   0.8330000042915344,
+   0.9509999752044678,
+   0.9259999990463257,
+   0.9319999814033508
+  ]
+ },
+ "metrics": {
+  "pool_test_acc": 0.968500018119812,
+  "frozen_central_val_acc": 0.9599999785423279,
+  "genuine_central_moe_test_acc": [
+   0.828000009059906,
+   0.8199999928474426,
+   0.8165000081062317
+  ]
+ },
+ "lineage": [
+  "exp_supermix_42_03e3fc46",
+  "exp_supermix_42_3a36b9e0",
+  "exp_supermix_42_a6ad6cc9"
+ ],
+ "load": "from safetensors.torch import load_file; from sonapse_platonic.models import MLP; m=MLP(16,16,4); m.load_state_dict(load_file(path))",
+ "limitations": "Research artifact on a synthetic task; exploratory single-seed release of the E05 arm (5-seed result: 0.970 [0.967,0.972])."
+}
